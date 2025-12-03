@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Wilman App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 400px;
+            margin: auto;
+        }
+        input {
+            padding: 10px;
+            width: calc(100% - 24px);
+            font-size: 16px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #resultat {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Wilman App – Générateur de vœux</h2>
+
+    <input id="nom" type="text" placeholder="Entrez le nom ici" autocomplete="off">
+    <button onclick="genererVoeux()">Afficher le vœu</button>
+
+    <p id="resultat"></p>
+
+    <script>
+        function capitalizeFirstLetter(string) {
+            return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
+        }
+
+        function genererVoeux() {
+            let nom = document.getElementById("nom").value.trim();
+            if (nom === "") {
+                document.getElementById("resultat").innerText = "Veuillez entrer un nom.";
+                return;
+            }
+            nom = capitalizeFirstLetter(nom);
+            document.getElementById("resultat").innerText =
+                `${nom}, Wilson Manassé vous souhaite une très belle année pleine de bénédictions !`;
+        }
+
+        // Permet de déclencher le bouton avec la touche Entrée
+        document.getElementById("nom").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                genererVoeux();
+            }
+        });
+    </script>
+
+</body>
+</html>
